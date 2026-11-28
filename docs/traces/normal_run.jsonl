@@ -1,0 +1,10 @@
+{"step": 0, "event": "USER_MESSAGE", "thread_id": "normal_run", "text": "תפריט צמחוני ליום, 2000 קלוריות, אני אלרגי לבוטנים"}
+{"step": 1, "context_lines": 3, "context_chars": 415, "decision": "call_tool", "tool": "search_recipes", "args": {"query": "breakfast vegetarian", "meal_type": "breakfast", "tags": ["vegetarian"], "exclude_allergens": ["peanuts"]}, "status": "ok", "error": "", "attempts": 1, "latency_ms": 0}
+{"step": 2, "context_lines": 5, "context_chars": 1298, "decision": "call_tool", "tool": "search_recipes", "args": {"query": "lunch vegetarian", "meal_type": "lunch", "tags": ["vegetarian"], "exclude_allergens": ["peanuts"]}, "status": "ok", "error": "", "attempts": 1, "latency_ms": 0}
+{"step": 3, "context_lines": 6, "context_chars": 2094, "decision": "call_tool", "tool": "search_recipes", "args": {"query": "dinner vegetarian", "meal_type": "dinner", "tags": ["vegetarian"], "exclude_allergens": ["peanuts"]}, "status": "ok", "error": "", "attempts": 1, "latency_ms": 0}
+{"step": 4, "context_lines": 6, "context_chars": 2295, "decision": "call_tool", "tool": "calculate_nutrition", "args": {"items": [{"recipe_id": "R02", "servings": 1}, {"recipe_id": "R14", "servings": 2}, {"recipe_id": "R33", "servings": 1}]}, "status": "ok", "error": "", "attempts": 1, "latency_ms": 0}
+{"step": 5, "context_lines": 6, "context_chars": 2249, "decision": "final", "text": "Menu for one day: R02 x1.0, R14 x2.0, R33 x1.0. Total 2000.0 kcal (calculate_nutrition). Save it?"}
+{"step": 5, "event": "APPROVED"}
+{"step": 6, "context_lines": 6, "context_chars": 1726, "decision": "call_tool", "tool": "save_menu", "args": {"target_calories": 2000, "days": [{"day": 1, "items": [{"recipe_id": "R02", "servings": 1.0}, {"recipe_id": "R14", "servings": 2.0}, {"recipe_id": "R33", "servings": 1.0}]}]}, "status": "ok", "error": "", "attempts": 1, "latency_ms": 133}
+{"step": 7, "context_lines": 6, "context_chars": 1576, "decision": "final", "text": "Saved: output/menus/menu_95637e124704.json"}
+{"step": 7, "event": "END", "status": "done", "answer": "Saved: output/menus/menu_95637e124704.json"}
