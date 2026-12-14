@@ -1,0 +1,22 @@
+{"phase": "start", "thread_id": "transient_failure", "input": "menu for today, 2000 calories"}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_RETRY", "changed": ["attempts", "results", "step"], "step": 1, "result": {"tool": "search_recipes", "attempt": 1, "status": "error", "error": "service_unavailable"}}
+{"node": "tools", "event": "TOOL_RETRY", "changed": ["attempts", "results", "step"], "step": 2, "result": {"tool": "search_recipes", "attempt": 2, "status": "error", "error": "service_unavailable"}}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 3, "result": {"tool": "search_recipes", "attempt": 3, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 4, "result": {"tool": "search_recipes", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 5, "result": {"tool": "search_recipes", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "calculate_nutrition"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "draft_calories", "draft_menu", "last_error", "messages", "results", "step"], "step": 6, "draft_calories": 2000.0, "result": {"tool": "calculate_nutrition", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "NEEDS_APPROVAL", "changed": ["messages", "question"], "question": "Menu for one day: R01 x1.0, R16 x1.0, R27 x2.0. Total 2000.0 kcal (calculate_nutrition). Save it?"}
+{"node": "__interrupt__", "question": "Menu for one day: R01 x1.0, R16 x1.0, R27 x2.0. Total 2000.0 kcal (calculate_nutrition). Save it?"}
+{"phase": "resume", "thread_id": "transient_failure", "input": true}
+{"node": "await_approval", "event": "APPROVED", "changed": ["approved", "messages", "question"], "approved": true}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "messages", "pending"], "tool": "save_menu"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "last_error", "messages", "results", "saved_path", "step"], "step": 7, "saved_path": "output/menus/menu_f9a47db349ac.json", "result": {"tool": "save_menu", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "messages", "pending"], "tool": "build_shopping_list"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "last_error", "messages", "results", "shopping_list", "step"], "step": 8, "result": {"tool": "build_shopping_list", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "ANSWER", "changed": ["answer"], "answer": "Saved: output/menus/menu_f9a47db349ac.json. Shopping list: 9 items."}
+{"node": "respond", "event": "", "changed": ["messages", "status"], "status": "DONE"}
+{"END": "DONE", "next": [], "step": 8, "max_steps": 15, "answer": "Saved: output/menus/menu_f9a47db349ac.json. Shopping list: 9 items."}

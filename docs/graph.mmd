@@ -1,0 +1,35 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	agent(agent)
+	tools(tools)
+	ask_user(ask_user)
+	await_approval(await_approval)
+	respond(respond)
+	failed(failed)
+	stopped_budget(stopped_budget)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> agent;
+	agent -. &nbsp;ASK_USER&nbsp; .-> ask_user;
+	agent -. &nbsp;NEEDS_APPROVAL&nbsp; .-> await_approval;
+	agent -. &nbsp;FAILED&nbsp; .-> failed;
+	agent -. &nbsp;ANSWER&nbsp; .-> respond;
+	agent -. &nbsp;BUDGET_EXHAUSTED&nbsp; .-> stopped_budget;
+	agent -. &nbsp;TOOL_CALL&nbsp; .-> tools;
+	ask_user --> agent;
+	await_approval -. &nbsp;APPROVED&nbsp; .-> agent;
+	await_approval -. &nbsp;REJECTED&nbsp; .-> respond;
+	tools -. &nbsp;TOOL_FAILED&nbsp; .-> agent;
+	tools -. &nbsp;NEEDS_APPROVAL&nbsp; .-> await_approval;
+	tools -. &nbsp;BUDGET_EXHAUSTED&nbsp; .-> stopped_budget;
+	failed --> __end__;
+	respond --> __end__;
+	stopped_budget --> __end__;
+	tools -. &nbsp;TOOL_RETRY&nbsp; .-> tools;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
