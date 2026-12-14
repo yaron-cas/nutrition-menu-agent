@@ -57,7 +57,8 @@ class GeminiModel:
     def __init__(self, model=MODEL, delay=4.0, extra_rules=""):
         from google import genai
         from google.genai import errors, types
-        self.client = genai.Client()          # reads GEMINI_API_KEY from the environment
+        # our key from Colab Secrets, passed explicitly: the library prefers GOOGLE_API_KEY, which Colab may set itself
+        self.client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
         self.types, self.errors = types, errors
         self.model, self.delay = model, delay
         tools_text = json.dumps([{k: c[k] for k in ("name", "description", "input_schema")} for c in contracts()])
