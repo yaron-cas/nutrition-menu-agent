@@ -54,14 +54,14 @@ def has_key():
 class GeminiModel:
     """Call it like mock_model: decision = model(context)."""
 
-    def __init__(self, model=MODEL, delay=4.0):
+    def __init__(self, model=MODEL, delay=4.0, extra_rules=""):
         from google import genai
         from google.genai import errors, types
         self.client = genai.Client()          # reads GEMINI_API_KEY from the environment
         self.types, self.errors = types, errors
         self.model, self.delay = model, delay
         tools_text = json.dumps([{k: c[k] for k in ("name", "description", "input_schema")} for c in contracts()])
-        self.system = INSTRUCTIONS + tools_text
+        self.system = INSTRUCTIONS + extra_rules + "\n" + tools_text   # extra_rules: used by the graph (milestone 2)
 
     def _generate(self, prompt, max_attempts=4):
         config = self.types.GenerateContentConfig(system_instruction=self.system, temperature=0,

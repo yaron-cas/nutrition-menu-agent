@@ -1,0 +1,8 @@
+{"phase": "start", "thread_id": "transient_failure_controlled_end", "input": "menu for today, 2000 calories"}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_RETRY", "changed": ["attempts", "results", "step"], "step": 1, "result": {"tool": "search_recipes", "attempt": 1, "status": "error", "error": "service_unavailable"}}
+{"node": "tools", "event": "TOOL_RETRY", "changed": ["attempts", "results", "step"], "step": 2, "result": {"tool": "search_recipes", "attempt": 2, "status": "error", "error": "service_unavailable"}}
+{"node": "tools", "event": "TOOL_FAILED", "changed": ["attempts", "last_error", "messages", "results", "step"], "step": 3, "result": {"tool": "search_recipes", "attempt": 3, "status": "error", "error": "service_unavailable"}}
+{"node": "agent", "event": "FAILED", "changed": ["answer", "exclude_allergens", "tags", "target_calories"], "answer": "The recipe database is not available right now. Nothing was saved. Try again later."}
+{"node": "failed", "event": "", "changed": ["answer", "messages", "status"], "status": "FAILED", "answer": "The recipe database is not available right now. Nothing was saved. Try again later."}
+{"END": "FAILED", "next": [], "step": 3, "max_steps": 15, "answer": "The recipe database is not available right now. Nothing was saved. Try again later."}

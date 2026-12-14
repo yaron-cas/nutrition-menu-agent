@@ -1,0 +1,7 @@
+{"phase": "start", "thread_id": "budget_exhausted", "input": "menu for today, 2000 calories"}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_RETRY", "changed": ["attempts", "results", "step"], "step": 1, "result": {"tool": "search_recipes", "attempt": 1, "status": "error", "error": "service_unavailable"}}
+{"node": "tools", "event": "TOOL_RETRY", "changed": ["attempts", "results", "step"], "step": 2, "result": {"tool": "search_recipes", "attempt": 2, "status": "error", "error": "service_unavailable"}}
+{"node": "tools", "event": "BUDGET_EXHAUSTED", "changed": []}
+{"node": "stopped_budget", "event": "", "changed": ["answer", "messages", "status"], "status": "STOPPED_BUDGET", "answer": "I stopped: the step budget ran out. Nothing was saved."}
+{"END": "STOPPED_BUDGET", "next": [], "step": 2, "max_steps": 2, "answer": "I stopped: the step budget ran out. Nothing was saved."}

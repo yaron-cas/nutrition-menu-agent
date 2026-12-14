@@ -1,0 +1,22 @@
+{"phase": "start", "thread_id": "success", "input": "vegetarian menu for today, 2000 calories, remember my preferences"}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "save_preferences"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "last_error", "messages", "prefs_saved", "results", "step"], "step": 1, "result": {"tool": "save_preferences", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 2, "result": {"tool": "search_recipes", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 3, "result": {"tool": "search_recipes", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 4, "result": {"tool": "search_recipes", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "calculate_nutrition"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "draft_calories", "draft_menu", "last_error", "messages", "results", "step"], "step": 5, "draft_calories": 2000.0, "result": {"tool": "calculate_nutrition", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "NEEDS_APPROVAL", "changed": ["messages", "question"], "question": "Menu for one day: R02 x1.0, R14 x2.0, R33 x1.0. Total 2000.0 kcal (calculate_nutrition). Save it?"}
+{"node": "__interrupt__", "question": "Menu for one day: R02 x1.0, R14 x2.0, R33 x1.0. Total 2000.0 kcal (calculate_nutrition). Save it?"}
+{"phase": "resume", "thread_id": "success", "input": true}
+{"node": "await_approval", "event": "APPROVED", "changed": ["approved", "messages", "question"], "approved": true}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "messages", "pending"], "tool": "save_menu"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "last_error", "messages", "results", "saved_path", "step"], "step": 6, "saved_path": "output/menus/menu_a84d7f386913.json", "result": {"tool": "save_menu", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "messages", "pending"], "tool": "build_shopping_list"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "last_error", "messages", "results", "shopping_list", "step"], "step": 7, "result": {"tool": "build_shopping_list", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "ANSWER", "changed": ["answer"], "answer": "Saved: output/menus/menu_a84d7f386913.json. Shopping list: 10 items."}
+{"node": "respond", "event": "", "changed": ["messages", "status"], "status": "DONE"}
+{"END": "DONE", "next": [], "step": 7, "max_steps": 15, "answer": "Saved: output/menus/menu_a84d7f386913.json. Shopping list: 10 items."}
