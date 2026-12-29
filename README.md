@@ -10,6 +10,11 @@
 
 **אבן דרך 1:** חמשת הכלים עם חוזה ובדיקות, מצב וזיכרון, והלולאה ב-Python רגיל (`src/agent.py`), שנשארת להשוואה. הגרסה שהוגשה: commit `0ad8555`.
 
+## מחברת ההדגמה להצגה בכיתה
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yaron-cas/nutrition-menu-agent/blob/main/presentation.ipynb)
+
+`presentation.ipynb`: מציגה את ה-commit שרץ, סיכום הבדיקות, תרשים הגרף, ותרחישי ההדגמה (הצלחה, מידע חסר, כשל) עם קלט מוכן וסיכום קריא לכל מסלול. בלי מפתח API. העזרים להצגה ב-`src/demo.py` רק קוראים את ה-State ומדפיסים אותו.
+
 ## הרצה ב-Colab (הדרך שבה ההגשה נבדקת)
 1. לוחצים על הכפתור **Open in Colab** למעלה.
 2. **Runtime ← Run all**.
@@ -44,6 +49,9 @@ python -m src.make_traces      # עקבות הלולאה של אבן דרך 1 ב
 | `docs/milestone2.md` | תיעוד אבן דרך 2: תרשים, מסלולים, checkpointer, השוואה לשיעור 4 |
 | `docs/progress_report.md` | דוח ההתקדמות |
 | `docs/graph.mmd` | תרשים הגרף (Mermaid) |
+| `docs/graph.png` | אותו תרשים כתמונה (גיבוי למחברת ההדגמה כשאין רשת) |
+| `src/demo.py` | עזרי הדפסה למחברת ההדגמה |
+| `presentation.ipynb` | **מחברת ההדגמה להצגה בכיתה** |
 | `docs/milestone1.md` | תיעוד אבן דרך 1 |
 | `docs/ai_usage.md` | נספח שימוש ב-AI |
 | `docs/traces/milestone2/` | עקבות הגרף: קובץ לכל מסלול, והדגמת ה-checkpointer |
