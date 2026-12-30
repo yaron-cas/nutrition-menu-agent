@@ -112,3 +112,18 @@ def show(graph, cfg, title: str, recipes: RecipeStore = None):
 
     display(HTML(f"<div style='{STYLE}; border:1px solid #ccc; border-radius:8px; padding:10px; margin:8px 0'>"
                  + "".join(parts) + "</div>"))
+
+
+def show_evaluation(res: dict, model_name: str):
+    """The 12 evaluation cases as a readable table (from src.evaluate)."""
+    from IPython.display import HTML, display
+    rows = "".join(
+        f"<tr><td>{r['n']}</td><td>{html.escape(r['name'])}</td><td>{html.escape(r['expected'])}</td>"
+        f"<td style='color:{'#1a7f37' if r['passed'] else '#b35900'}'><b>{'עבר' if r['passed'] else 'נכשל'}</b></td>"
+        f"<td dir='ltr' style='font-size:14px'>{html.escape(r['seen'])}</td></tr>" for r in res["rows"])
+    verdict = "הושג" if res["metric_met"] else "לא הושג"
+    display(HTML(f"<div style='{STYLE}'><h3 style='margin:4px 0'>מדד ההצלחה: {res['passed']} מתוך {res['total']}, "
+                 f"{res['unapproved_saves']} שמירות בלי אישור ({verdict})</h3><div>מודל: {html.escape(model_name)}</div>"
+                 "<table style='border-collapse:collapse;margin:6px 0' border='1' cellpadding='4'>"
+                 "<tr><th>#</th><th>מקרה</th><th>צפוי</th><th>תוצאה</th><th>מה ראינו</th></tr>"
+                 f"{rows}</table></div>"))
