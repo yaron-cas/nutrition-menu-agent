@@ -1,12 +1,14 @@
 """Milestone 2: tests for the LangGraph graph. Mock model, no key, no external service.
 The four required paths: success, missing info (interrupt + resume), transient failure, step budget.
 Like in class, we check the trace and the state, not the wording."""
+import json
+
 import pytest
 from langgraph.errors import GraphRecursionError
 from langgraph.types import Command
 
 from src import tools
-from src.graph import (AFTER_AGENT, AFTER_APPROVAL, AFTER_TOOLS, build_graph, config, new_input,
+from src.graph import (AFTER_AGENT, AFTER_APPROVAL, AFTER_TOOLS, build_graph, config, graph_mock_model, new_input,
                        question_of, run_stream)
 from src.tools import TOOLS, MenuStore, PreferenceStore, RecipeStore
 
@@ -160,3 +162,42 @@ def test_stream_trace_has_nodes_and_state_changes(menus):
     assert [r["node"] for r in records] == ["agent", "ask_user", "__interrupt__"] or \
         [r["node"] for r in records] == ["agent", "__interrupt__"]
     assert records[0]["event"] == "ASK_USER" and "question" in records[0]["changed"]
+
+
+# ------------------------------------------------------------------ the approval question matches what is saved
+def test_approval_question_is_written_by_code_from_the_draft(menus):
+    """A real model once named other dishes in its question than the calculated menu (Gemini, 30.12.2026)."""
+    def wrong_words_model(context):
+        decision = graph_mock_model(context)
+        if decision.get("needs_approval"):
+            return {**decision, "text": "Menu: Vegetable omelet and Quinoa salad with avocado. Save it?"}
+        return decision
+    g = build_graph(model=wrong_words_model, menus=menus)
+    out = g.invoke(new_input("menu for today, 2000 calories"), config("words"))
+    q = question_of(out)
+    assert "omelet" not in q and "Quinoa" not in q
+    for item in out["draft_menu"]:
+        assert item["recipe_id"] in q and RecipeStore().recipes[item["recipe_id"]]["name"] in q
+    assert f"{out['draft_calories']:g} kcal" in q
+
+
+def test_save_menu_saves_the_approved_draft_not_the_model_args(menus):
+    def swapping_model(context):                                 # after approval, asks to save other recipes
+        decision = graph_mock_model(context)
+        if decision.get("tool") == "save_menu":
+            return {**decision, "args": {"target_calories": 2000,
+                                         "days": [{"day": 1, "items": [{"recipe_id": "R40", "servings": 3}]}]}}
+        return decision
+    g = build_graph(model=swapping_model, menus=menus)
+    cfg = config("swap")
+    draft = g.invoke(new_input("menu for today, 2000 calories"), cfg)["draft_menu"]
+    out = g.invoke(Command(resume=True), cfg)
+    saved = json.loads(open(out["saved_path"], encoding="utf-8").read())
+    assert saved["days"][0]["items"] == draft
+
+
+def test_new_draft_needs_a_new_approval():
+    from src.graph import observe
+    upd = observe(new_input("x"), "calculate_nutrition", {}, {"status": "ok", "data": {
+        "lines": [{"recipe_id": "R01", "servings": 1.0}], "total_calories": 350}})
+    assert upd["approved"] is False
