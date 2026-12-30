@@ -157,6 +157,7 @@ def observe(state: State, tool: str, args: dict, result: dict) -> dict:
     elif tool == "calculate_nutrition":
         upd["draft_menu"] = [{"recipe_id": x["recipe_id"], "servings": x["servings"]} for x in data["lines"]]
         upd["draft_calories"] = data["total_calories"]
+        upd["approved"] = False                    # a new draft needs a new approval
     elif tool == "build_shopping_list":
         upd["shopping_list"] = data["items"]
     elif tool == "save_preferences":
@@ -166,7 +167,29 @@ def observe(state: State, tool: str, args: dict, result: dict) -> dict:
     return upd
 
 
-def make_agent_node(model: Callable, prefs: PreferenceStore):
+def approval_question(state: State, recipes: RecipeStore) -> str:
+    """The approval question, written by OUR CODE from the calculated draft in the State.
+    The model's own wording is not used, so the human always approves the menu that will be saved."""
+    if not state["draft_menu"]:
+        return "The model asked to save a menu, but no menu was calculated yet. Approve?"
+    lines = []
+    for item in state["draft_menu"]:
+        r = recipes.recipes.get(item["recipe_id"], {"name": item["recipe_id"], "calories": 0})
+        lines.append(f"{r['name']} ({item['recipe_id']}) x{item['servings']:g} = {r['calories'] * item['servings']:g} kcal")
+    target = f", target {state['target_calories']}" if state["target_calories"] else ""
+    return (f"Menu for one day: {'; '.join(lines)}. Total {state['draft_calories']:g} kcal "
+            f"(calculate_nutrition){target}. Save it?")
+
+
+def save_args_from_draft(state: State, call: dict) -> Optional[dict]:
+    """save_menu always saves the draft the human approved, not what the model wrote in the call."""
+    if not state["draft_menu"]:
+        return None
+    target = state["target_calories"] or (call.get("args") or {}).get("target_calories")
+    return {"target_calories": target, "days": [{"day": 1, "items": state["draft_menu"]}]}
+
+
+def make_agent_node(model: Callable, prefs: PreferenceStore, recipes: RecipeStore):
     """The model decides the next action. The code only turns the decision into an event."""
     @traced("AGENT")
     def agent_node(state: State, config) -> dict:
@@ -184,9 +207,10 @@ def make_agent_node(model: Callable, prefs: PreferenceStore):
         if action == "ask_user":
             return {**upd, "question": decision["question"],
                     "messages": [{"role": "assistant", "content": decision["question"]}], "event": "ASK_USER"}
-        if decision.get("needs_approval"):
-            return {**upd, "question": decision["text"],
-                    "messages": [{"role": "assistant", "content": decision["text"]}], "event": "NEEDS_APPROVAL"}
+        if decision.get("needs_approval") and state["draft_menu"]:
+            question = approval_question({**state, **upd}, recipes)    # our code writes it, from the State
+            return {**upd, "question": question,
+                    "messages": [{"role": "assistant", "content": question}], "event": "NEEDS_APPROVAL"}
         event = "FAILED" if state["last_error"] else "ANSWER"
         return {**upd, "answer": decision["text"], "event": event}
     return agent_node
@@ -201,7 +225,16 @@ def make_tools_node(recipes: RecipeStore, prefs: PreferenceStore, menus: MenuSto
         call = state["pending"]
         if TOOLS.get(call["tool"], {}).get("needs_approval") and not state["approved"]:
             return {"event": "NEEDS_APPROVAL",                # a write waits for a human, the tool does not run
-                    "question": f"The model wants to run {call['tool']}. Approve?"}
+                    "question": approval_question(state, recipes)}
+        if call["tool"] == "save_menu":                      # save exactly the approved draft
+            args = save_args_from_draft(state, call)
+            if args is None:
+                return {"step": state["step"] + 1, "event": "TOOL_FAILED",
+                        "last_error": {"type": "permission_denied", "retryable": False,
+                                       "message": "no calculated menu to save"},
+                        "results": [{"tool": "save_menu", "attempt": 1, "status": "error",
+                                     "error": "permission_denied"}]}
+            call = {**call, "args": args}
         if state["attempts"] > 0:                          # wait before a retry: 0.5s, then 1s
             time.sleep(tools_module.BACKOFF_SEC * 2 ** (state["attempts"] - 1))
         c = config["configurable"]
@@ -294,7 +327,7 @@ def build_graph(model: Callable = graph_mock_model, recipes: Optional[RecipeStor
     prefs = prefs or PreferenceStore()
     menus = menus or MenuStore("output/menus")
     b = StateGraph(State)
-    b.add_node("agent", make_agent_node(model, prefs))
+    b.add_node("agent", make_agent_node(model, prefs, recipes))
     b.add_node("tools", make_tools_node(recipes, prefs, menus))
     b.add_node("ask_user", ask_user_node)
     b.add_node("await_approval", await_approval_node)

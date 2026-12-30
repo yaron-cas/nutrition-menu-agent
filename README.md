@@ -13,7 +13,7 @@
 ## מחברת ההדגמה להצגה בכיתה
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yaron-cas/nutrition-menu-agent/blob/main/presentation.ipynb)
 
-`presentation.ipynb`: מציגה את ה-commit שרץ, סיכום הבדיקות, תרשים הגרף, ותרחישי ההדגמה (הצלחה, מידע חסר, כשל) עם קלט מוכן וסיכום קריא לכל מסלול. בלי מפתח API. העזרים להצגה ב-`src/demo.py` רק קוראים את ה-State ומדפיסים אותו.
+`presentation.ipynb`: מציגה את ה-commit שרץ, סיכום הבדיקות, תרשים הגרף, ותרחישי ההדגמה (הצלחה, מידע חסר, כשל), ואת מדד ההצלחה על 12 מקרים עם קלט מוכן וסיכום קריא לכל מסלול. בלי מפתח API. העזרים להצגה ב-`src/demo.py` רק קוראים את ה-State ומדפיסים אותו.
 
 ## הרצה ב-Colab (הדרך שבה ההגשה נבדקת)
 1. לוחצים על הכפתור **Open in Colab** למעלה.
@@ -28,6 +28,7 @@ git clone https://github.com/yaron-cas/nutrition-menu-agent.git
 cd nutrition-menu-agent
 pip install -r requirements.txt
 pytest                         # כל הבדיקות, בלי מפתח ובלי שירות חיצוני
+python -m src.evaluate         # מדד ההצלחה על 12 מקרי בדיקה, כותב docs/evaluation.md
 python -m src.compare          # השוואת הקשר מלא מול מצומצם
 python -m src.make_graph_traces   # עקבות הגרף ב-docs/traces/milestone2 ותרשים ב-docs/graph.mmd
 python -m src.make_traces      # עקבות הלולאה של אבן דרך 1 ב-docs/traces
@@ -44,7 +45,9 @@ python -m src.make_traces      # עקבות הלולאה של אבן דרך 1 ב
 | `src/llm.py` | חיבור רשות ל-Gemini, רק כשיש מפתח |
 | `src/compare.py` | השוואת היסטוריה מלאה מול הקשר מצומצם |
 | `src/make_traces.py` | יוצר את קבצי העקבות |
-| `tests/` | 55 בדיקות: כלים, מצב, לולאה, ו-`test_graph.py` לארבעת המסלולים של הגרף |
+| `src/evaluate.py` | מדד ההצלחה מההצעה על 12 מקרי בדיקה |
+| `docs/evaluation.md` | תוצאות 12 המקרים (נוצר מהרצה) |
+| `tests/` | 59 בדיקות: כלים, מצב, לולאה, ו-`test_graph.py` לארבעת המסלולים של הגרף ולשער האישור |
 | `data/recipes.json` | 40 מתכונים מלאכותיים (נתוני הדגמה בלבד) |
 | `docs/milestone2.md` | תיעוד אבן דרך 2: תרשים, מסלולים, checkpointer, השוואה לשיעור 4 |
 | `docs/progress_report.md` | דוח ההתקדמות |

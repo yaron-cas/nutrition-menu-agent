@@ -10,9 +10,9 @@
 {"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
 {"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 3, "result": {"tool": "search_recipes", "attempt": 1, "status": "ok", "error": ""}}
 {"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "calculate_nutrition"}
-{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "draft_calories", "draft_menu", "last_error", "messages", "results", "step"], "step": 4, "draft_calories": 2200.0, "result": {"tool": "calculate_nutrition", "attempt": 1, "status": "ok", "error": ""}}
-{"node": "agent", "event": "NEEDS_APPROVAL", "changed": ["messages", "question"], "question": "Menu for one day: R01 x1.0, R15 x1.0, R27 x2.0. Total 2200.0 kcal (calculate_nutrition). Save it?"}
-{"node": "__interrupt__", "question": "Menu for one day: R01 x1.0, R15 x1.0, R27 x2.0. Total 2200.0 kcal (calculate_nutrition). Save it?"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["approved", "attempts", "draft_calories", "draft_menu", "last_error", "messages", "results", "step"], "step": 4, "draft_calories": 2200.0, "approved": false, "result": {"tool": "calculate_nutrition", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "NEEDS_APPROVAL", "changed": ["messages", "question"], "question": "Menu for one day: Oatmeal with banana (R01) x1 = 350 kcal; Falafel in pita (R15) x1 = 650 kcal; Chickpea curry with rice (R27) x2 = 1200 kcal. Total 2200 kcal (calculate_nutrition), target 2200. Save it?"}
+{"node": "__interrupt__", "question": "Menu for one day: Oatmeal with banana (R01) x1 = 350 kcal; Falafel in pita (R15) x1 = 650 kcal; Chickpea curry with rice (R27) x2 = 1200 kcal. Total 2200 kcal (calculate_nutrition), target 2200. Save it?"}
 {"phase": "resume", "thread_id": "thread-a", "input": "1800 calories"}
 {"node": "ask_user", "event": "USER_REPLIED", "changed": ["messages", "question"]}
 {"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
@@ -22,9 +22,9 @@
 {"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "search_recipes"}
 {"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "found", "last_error", "messages", "results", "step"], "step": 3, "result": {"tool": "search_recipes", "attempt": 1, "status": "ok", "error": ""}}
 {"node": "agent", "event": "TOOL_CALL", "changed": ["attempts", "exclude_allergens", "messages", "pending", "tags", "target_calories"], "tool": "calculate_nutrition"}
-{"node": "tools", "event": "TOOL_OK", "changed": ["attempts", "draft_calories", "draft_menu", "last_error", "messages", "results", "step"], "step": 4, "draft_calories": 1800.0, "result": {"tool": "calculate_nutrition", "attempt": 1, "status": "ok", "error": ""}}
-{"node": "agent", "event": "NEEDS_APPROVAL", "changed": ["messages", "question"], "question": "Menu for one day: R01 x1.0, R13 x1.0, R25 x1.5. Total 1800.0 kcal (calculate_nutrition). Save it?"}
-{"node": "__interrupt__", "question": "Menu for one day: R01 x1.0, R13 x1.0, R25 x1.5. Total 1800.0 kcal (calculate_nutrition). Save it?"}
+{"node": "tools", "event": "TOOL_OK", "changed": ["approved", "attempts", "draft_calories", "draft_menu", "last_error", "messages", "results", "step"], "step": 4, "draft_calories": 1800.0, "approved": false, "result": {"tool": "calculate_nutrition", "attempt": 1, "status": "ok", "error": ""}}
+{"node": "agent", "event": "NEEDS_APPROVAL", "changed": ["messages", "question"], "question": "Menu for one day: Oatmeal with banana (R01) x1 = 350 kcal; Chicken salad (R13) x1 = 520 kcal; Salmon with rice (R25) x1.5 = 930 kcal. Total 1800 kcal (calculate_nutrition), target 1800. Save it?"}
+{"node": "__interrupt__", "question": "Menu for one day: Oatmeal with banana (R01) x1 = 350 kcal; Chicken salad (R13) x1 = 520 kcal; Salmon with rice (R25) x1.5 = 930 kcal. Total 1800 kcal (calculate_nutrition), target 1800. Save it?"}
 {"get_state": "thread-a", "next": ["await_approval"], "target_calories": 1800, "tags": [], "user_messages": ["תבנה לי תפריט בריא", "1800 calories"]}
 {"get_state": "thread-b", "next": ["await_approval"], "target_calories": 2200, "tags": ["vegan"], "user_messages": ["vegan menu for today, 2200 calories"]}
 {"checkpoints_in_thread_a": 13}
